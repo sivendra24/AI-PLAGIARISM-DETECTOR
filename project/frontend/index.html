@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Plagiarism Detection Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="hero">
+      <p class="tag">AI + NLP Platform</p>
+      <h1>AI Plagiarism Detection System</h1>
+      <p class="subtitle">Semantic plagiarism, internet source tracing, AI-generated text probability, and downloadable PDF reports.</p>
+    </header>
+
+    <section class="upload-grid">
+      <article class="card">
+        <h2>Document A</h2>
+        <div id="dropA" class="dropzone">
+          <p>Drag and drop PDF, DOCX, or TXT</p>
+          <button id="pickA" class="btn ghost" type="button">Choose File</button>
+          <input id="fileA" type="file" accept=".pdf,.docx,.txt" hidden>
+          <small id="fileAName">No file selected</small>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2>Document B (optional for compare)</h2>
+        <div id="dropB" class="dropzone">
+          <p>Drag and drop PDF, DOCX, or TXT</p>
+          <button id="pickB" class="btn ghost" type="button">Choose File</button>
+          <input id="fileB" type="file" accept=".pdf,.docx,.txt" hidden>
+          <small id="fileBName">No file selected</small>
+        </div>
+      </article>
+    </section>
+
+    <section class="actions card">
+      <button id="analyzeBtn" class="btn primary" type="button">Analyze Single Document</button>
+      <button id="compareBtn" class="btn secondary" type="button">Compare Two Documents</button>
+      <button id="exportPdf" class="btn ghost hidden" type="button">Export Report as PDF</button>
+    </section>
+
+    <section id="statusBox" class="status hidden"></section>
+
+    <section id="progressWrap" class="card hidden">
+      <div class="progress-label">
+        <span>Analysis Progress</span>
+        <span id="progressText">0%</span>
+      </div>
+      <div class="progress-track">
+        <div id="progressBar" class="progress-bar"></div>
+      </div>
+    </section>
+
+    <section id="results" class="results hidden">
+      <div class="metric-grid">
+        <article class="metric-card">
+          <h3>Plagiarism Score</h3>
+          <p id="plagiarismValue">0%</p>
+        </article>
+        <article class="metric-card">
+          <h3>AI Probability</h3>
+          <p id="aiValue">0%</p>
+        </article>
+        <article class="metric-card">
+          <h3>Human Probability</h3>
+          <p id="humanValue">0%</p>
+        </article>
+        <article class="metric-card">
+          <h3>Exact Matches</h3>
+          <p id="exactValue">0</p>
+        </article>
+        <article class="metric-card">
+          <h3>Paraphrased Matches</h3>
+          <p id="paraphrasedValue">0</p>
+        </article>
+      </div>
+
+      <div class="charts-grid">
+        <article class="card">
+          <h2>AI vs Human Probability</h2>
+          <canvas id="aiChart"></canvas>
+        </article>
+        <article class="card">
+          <h2>Plagiarism Score</h2>
+          <canvas id="plagiarismChart"></canvas>
+        </article>
+      </div>
+
+      <div class="details-grid">
+        <article class="card">
+          <h2>Highlighted Sentences</h2>
+          <p class="legend">
+            <span class="chip exact">Exact</span>
+            <span class="chip paraphrased">Paraphrased</span>
+            <span class="chip different">Original/Different</span>
+          </p>
+          <div id="highlightedList" class="list"></div>
+        </article>
+
+        <article class="card">
+          <h2>Detected Sources</h2>
+          <div id="sourcesList" class="list"></div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

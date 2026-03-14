@@ -1,0 +1,15 @@
+# Local environment and secrets
+project/.env
+project/.venv/
+
+# Runtime/generated files
+project/uploads/*
+!project/uploads/.gitkeep
+project/**/__pycache__/
+project/**/*.pyc
+project/**/*.pyo
+project/data/
+project/reports/
+
+# Local archives
+*.zip
